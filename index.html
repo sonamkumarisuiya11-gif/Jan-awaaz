@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jan Awaaz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f7ff;
+      text-align: center;
+      padding: 25px;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+    button {
+      background: #0755cc;
+      color: white;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+    textarea {
+      width: 95%;
+      height: 120px;
+      margin: 15px 0;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>जन आवाज़</h1>
+    <h3>आपकी आवाज़, आपकी शिकायत</h3>
+    <p>अपनी समस्या यहाँ लिखें या बोलकर बताएं।</p>
+    <textarea id="complaint" placeholder="अपनी समस्या लिखिए..."></textarea>
+    <br>
+    <button onclick="speak()">🎤 बोलकर बताएं</button>
+    <p id="status">आपकी समस्या सुनी जाएगी।</p>
+  </div>
+
+  <script>
+    function speak() {
+      if (!('webkitSpeechRecognition' in window)) {
+        document.getElementById('status').innerText =
+          'आपके ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।';
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'hi-IN';
+      recognition.onresult = function(event) {
+        document.getElementById('complaint').value =
+          event.results[0][0].transcript;
+      };
+      recognition.start();
+      document.getElementById('status').innerText =
+        'कृपया अपनी समस्या बोलिए...';
+    }
+  </script>
+</body>
+</html>
